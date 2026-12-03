@@ -4,6 +4,7 @@ import { useCategories, useProducts } from '@sepetakhq/storefront-kit/hooks/quer
 import { useConfig } from '@sepetakhq/storefront-kit/config/ConfigProvider';
 
 import ProductCard from '../components/ProductCard.jsx';
+import { useRentalsLink } from '../components/Rentals.jsx';
 import { SearchBox } from '../components/Header.jsx';
 import { Tile } from '../components/Tile.jsx';
 import { Img, SIZES } from '../ui/Img.jsx';
@@ -54,6 +55,9 @@ export default function CatalogRoute() {
   const sort = sortOrDefault(params.get('sort'));
   const sale = params.get('sale') === '1';
   const q = (params.get('q') ?? '').trim();
+  // A rent-only shop has no products: point at what it does have.
+  const rentals = useRentalsLink();
+  const rentalsLink = !q && rentals;
 
   const { brand, copy } = useConfig();
   const promoTitle = sectionText(brand.sections, 'promo_title');
@@ -146,9 +150,16 @@ export default function CatalogRoute() {
             title={sale ? 'Belum ada promo saat ini' : 'Belum ada produk yang cocok'}
             body={q ? `Tidak ada produk bernama “${q}”. Coba kata kunci lain atau pilih kategori.` : sale ? 'Promo berikutnya akan muncul di sini.' : 'Coba kategori lain atau lihat semua produk.'}
             action={
-              <Link to="/katalog" className="bl-btn bl-btn-primary">
-                {sectionText(brand.sections, 'grid_see_all')}
-              </Link>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
+                <Link to="/katalog" className="bl-btn bl-btn-primary">
+                  {sectionText(brand.sections, 'grid_see_all')}
+                </Link>
+                {rentalsLink && (
+                  <Link to={rentalsLink.to} className="bl-btn bl-btn-outline">
+                    {rentalsLink.label}
+                  </Link>
+                )}
+              </div>
             }
           />
         ) : (

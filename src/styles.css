@@ -87,6 +87,7 @@
   --sp-muted: var(--bl-muted);
   --sp-line: var(--bl-line-2);
   --sp-paper: var(--bl-paper);
+  --sp-page: var(--bl-surface);
   --sp-soft: var(--bl-soft);
   --sp-danger: var(--bl-error);
   --sp-radius: 14px;

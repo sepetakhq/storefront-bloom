@@ -72,9 +72,9 @@ export default function Header() {
             </NavLink>
           ))}
           {rentals && (
-            <Link to={rentals.to} title={rentals.label} className="bl-nav-cap">
+            <NavLink to={rentals.to} title={rentals.label} className="bl-nav-cap">
               {rentals.label}
-            </Link>
+            </NavLink>
           )}
         </nav>
 
@@ -125,9 +125,9 @@ export default function Header() {
             </NavLink>
           ))}
           {rentals && (
-            <Link to={rentals.to} onClick={() => setMenu(false)}>
+            <NavLink to={rentals.to} onClick={() => setMenu(false)}>
               {rentals.label}
-            </Link>
+            </NavLink>
           )}
           <Link to="/katalog" className="bl-btn bl-btn-primary">
             {shopCta}

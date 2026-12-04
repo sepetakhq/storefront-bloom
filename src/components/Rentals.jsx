@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 
 import { useConfig } from '@sepetakhq/storefront-kit/config/ConfigProvider';
 import { useRentals } from '@sepetakhq/storefront-kit/hooks/queries';
@@ -13,8 +14,8 @@ export const RENTALS_ID = 'disewakan';
 
 /**
  * What the shop rents out. Not product cards: nothing here goes in the cart.
- * Each button leaves for the booking page on the order app's host, so it is a
- * plain link. No items (bookings off, nothing to rent, an older API) means no
+ * Each button opens the booking page, /sewa on this site.
+ * No items (bookings off, nothing to rent, an older API) means no
  * section at all.
  */
 export function RentalsSection() {
@@ -62,9 +63,9 @@ export function RentalsSection() {
                   {rentalLine(item) && <span className="bl-price" style={{ whiteSpace: 'normal' }}>{rentalLine(item)}</span>}
                 </div>
                 <div className="bl-card-foot">
-                  <a href={item.book_url} className="bl-card-act" style={{ minHeight: 44 }}>
+                  <BookLink href={item.book_url} className="bl-card-act" style={{ minHeight: 44 }}>
                     {button}
-                  </a>
+                  </BookLink>
                 </div>
               </div>
             </article>
@@ -80,5 +81,10 @@ export function useRentalsLink() {
   const { brand } = useConfig();
   const { data } = useRentals();
   if (!data?.items?.length) return null;
-  return { to: { pathname: '/', hash: RENTALS_ID }, label: sectionText(brand.sections, 'rentals_title') };
+  return { to: '/sewa', label: sectionText(brand.sections, 'rentals_title') };
+}
+
+/** The server sends `/sewa?p=…`; an absolute address (an older API) leaves the site. */
+export function BookLink({ href, ...rest }) {
+  return href?.startsWith('/') ? <Link to={href} {...rest} /> : <a href={href} {...rest} />;
 }
